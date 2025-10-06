@@ -147,3 +147,4 @@ create policy if not exists "own metrics" on public.cycle_metrics
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 
+

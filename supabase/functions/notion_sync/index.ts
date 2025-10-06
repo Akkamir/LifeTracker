@@ -111,6 +111,19 @@ function pickFirstFromCsv(v: string | null): string | null {
   return first || null;
 }
 
+function normalizeWorkProgress(label: string | null): "No"|"Low"|"Medium"|"High"|null {
+  if (!label) return null;
+  const s = label.toLowerCase();
+  if (s.startsWith("no")) return "No";
+  if (s.startsWith("low")) return "Low";
+  if (s.startsWith("medium")) return "Medium";
+  if (s.startsWith("high")) return "High";
+  if (s.startsWith("yes")) return "Medium";
+  if (s.includes("> 8") || s.includes(">8")) return "High";
+  if (s.includes("< 4") || s.includes("<4")) return "Low";
+  return null;
+}
+
 function mapWorkProgressToBoolean(v: string | null): boolean | null {
   if (!v) return null;
   const key = v.toLowerCase();
@@ -243,7 +256,7 @@ serve(async (req) => {
         sport_intensity: normalizeSportIntensity(pickFirstFromCsv(multiSelectProp(page, "Sport Intensity") || selectProp(page, "Sport Intensity"))),
         sports: multiSelectProp(page, "Sports"),
 
-        // work_toward_goals: mapWorkProgressToBoolean(selectProp(page, "Work toward personal goals")), // optionnel selon ton schéma
+        work_progress: normalizeWorkProgress(selectProp(page, "Work toward personal goals")),
         work_done: multiSelectProp(page, "Work done"),
 
         // Selects -> labels texte
